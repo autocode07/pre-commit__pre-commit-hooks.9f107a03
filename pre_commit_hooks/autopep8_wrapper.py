@@ -13,14 +13,6 @@ def main(argv=None):
     args = autopep8.parse_args(argv, apply_config=True)
 
     retv = 0
-    for filename in args.files:
-        original_contents = io.open(filename).read()
-        new_contents = autopep8.fix_code(original_contents, args)
-        if original_contents != new_contents:
-            print('Fixing {0}'.format(filename))
-            retv = 1
-            with io.open(filename, 'w') as output_file:
-                output_file.write(new_contents)
 
     return retv
 
